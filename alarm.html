@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            background-color: lavender;
+        }
+
+        #but {
+            background-color: #ff008f;
+            color: white;
+            width: 200px;
+            height: 80px;
+            font-size: 30px;
+            font-weight: bolder;
+            border-radius: 50px;
+            border: 3px solid black;
+        }
+
+        #but:hover {
+            background-color: aqua;
+            color: black;
+        }
+
+        #but1 {
+            background-color: #ff008f;
+            color: white;
+            width: 200px;
+            height: 80px;
+            font-size: 30px;
+            font-weight: bolder;
+            margin-left: 230px;
+            margin-top: -79px;
+            position: absolute;
+            border-radius: 50px;
+            border: 3px solid black;
+        }
+
+        #but1:hover {
+            background-color: aqua;
+            color: black;
+        }
+
+        #but2 {
+            background-color: #ff008f;
+            color: white;
+            width: 200px;
+            height: 80px;
+            font-size: 30px;
+            font-weight: bolder;
+            margin-left: 470px;
+            margin-top: -79px;
+            position: absolute;
+            border-radius: 50px;
+            border: 3px solid black;
+        }
+
+        #but2:hover {
+            background-color: aqua;
+            color: black;
+        }
+
+        label,
+        input {
+            font-size: 35px;
+
+        }
+
+        input {
+            border: 3px solid black;
+            border-radius: 5px;
+        }
+
+        .orignial {
+            font-size: 46px;
+            margin-top: 30px;
+            margin-left: 725px;
+            text-decoration: underline;
+            text-transform: uppercase;
+            font-weight: bolder;
+            color: #5e14ff;
+            font-family: verdana;
+        }
+
+        .time {
+            display: flex;
+            flex-direction: row;
+            font-size: 80px;
+            margin-top: 20px;
+            margin-left: 720px;
+            font-weight: bolder;
+            border: 3px solid black;
+            width: 336px;
+            border-radius: 15px;
+            justify-content: center;
+            background: #b3ff68;
+        }
+
+        h1 {
+            background-color: blue;
+            font-size: 60px;
+            width: 1600px;
+            height: 115px;
+            border: 5px solid black;
+            margin-left: -80px;
+            margin-top: -8px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-decoration: underline;
+        }
+
+        #day {
+            margin-left: 1095px;
+            margin-top: -88px;
+            font-size: 44px;
+            font-family: century;
+            font-weight: bold;
+            color: #37ff00;
+            border: none;
+            width: 280px;
+            background-color: midnightblue;
+            border-radius: 15px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        #selday {
+            font-size: 30px;
+            width: 428px;
+            border: 3px solid black;
+            margin-left: -5px;
+            border-radius: 5px;
+        }
+
+        #hr {
+            width: 419px;
+            margin-left: 28px;
+            border-radius: 5px;
+        }
+
+        #selects {
+            font-weight: bolder;
+        }
+
+        .custom-success-icon .swal2-success-line-tip,
+        .custom-success-icon .swal2-success-line-long {
+            background-color: darkgreen !important;
+        }
+
+        .custom-success-icon .swal2-success-ring {
+            border-color: darkgreen !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bodys">
+        <h1>ALARM CLOCK </h1>
+        <div class="alarm">
+            <label for="">Select Day For Alarm : </label>
+            <select name="day" id="selday" onchange="alarm()">
+                <option value="-2" id="selects">Select</option>
+                <option value="0">Daily</option>
+                <option value="1">Today</option>
+                <option value="2">Sunday</option>
+                <option value="3">Monday</option>
+                <option value="4">Tuesday</option>
+                <option value="5">Wednesday</option>
+                <option value="6">Thursday</option>
+                <option value="7">Friday</option>
+                <option value="8">Saturday</option>
+            </select><br><br>
+            <label for="">Enter Time in Hour : </label>
+            <input type="number" id="hr"><br><br>
+            <label for="">Enter Time in Minute : </label>
+            <input type="number" id="min"><br><br>
+            <button id="but" onclick="set()">Set Alarm</button>
+        </div>
+        <div class="stop">
+            <button id="but1" onclick="stopMusic()">Stop Alarm</button>
+        </div>
+        <button id="but2" onclick="cancelAlarm()">Cancel</button>
+        <div class="orignial">Original Day & Time : </div>
+        <div class="time">
+            <div id="hro">00</div>
+            <div class="t">:</div>
+            <div id="minu">00</div>
+            <div class="t">:</div>
+            <div id="secu">00</div>
+        </div>
+        <div id="day">Day</div>
+    </div>
+    <script>
+        let music = new Audio('song1.mp3');
+        let alarmSet = false;
+        function set() {
+            let a = parseInt(document.getElementById("hr").value);
+            let b = parseInt(document.getElementById("min").value);
+
+            let selectDay = parseInt(document.getElementById("selday").value);
+            let week = ["Daily","Today", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+            let alarmSet = true;
+            Swal.fire({
+                icon: 'success',
+                title: 'Alarm Set',
+                html: `<span style="font-family: Arial, sans-serif;"><b>Your Alarm is Set for Day & Time: </b><br><br><b>${week[selectDay]}, Time:  ${a}:${b}</b>`,
+                customClass: {
+                    icon: 'custom-success-icon'
+                }
+            });
+            alarm();
+        }
+
+        function alarm() {
+
+            let date = new Date();
+
+            let hour = date.getHours();
+            let min = date.getMinutes();
+            let sec = date.getSeconds();
+            let dayss = date.getDay();
+
+            let a = parseInt(document.getElementById("hr").value);
+            let b = parseInt(document.getElementById("min").value);
+            let selectDay = parseInt(document.getElementById("selday").value);
+            if (hour < 10) {
+                document.getElementById("hro").innerHTML = "0" + hour;
+            }
+            else {
+                document.getElementById("hro").innerHTML = hour;
+            }
+            if (min < 10) {
+                document.getElementById("minu").innerHTML = "0" + min;
+            }
+            else {
+                document.getElementById("minu").innerHTML = min;
+            }
+            if (sec < 10) {
+                document.getElementById("secu").innerHTML = "0" + sec;
+            }
+            else {
+                document.getElementById("secu").innerHTML = sec;
+            }
+            if (dayss == 0) {
+                document.getElementById("day").innerHTML = "Sunday";
+            }
+            else if (dayss == 1) {
+                document.getElementById("day").innerHTML = "Monday";
+            }
+            else if (dayss == 2) {
+                document.getElementById("day").innerHTML = "Tuesday";
+            }
+            else if (dayss == 3) {
+                document.getElementById("day").innerHTML = "Wednesday";
+            }
+            else if (dayss == 4) {
+                document.getElementById("day").innerHTML = "Thursday";
+            }
+            else if (dayss == 5) {
+                document.getElementById("day").innerHTML = "Friday";
+            }
+            else if (dayss == 6) {
+                document.getElementById("day").innerHTML = "Saturday";
+            }
+            let weekday = selectDay - 2;
+            console.log(weekday);
+
+            if (a === hour && b === min && sec === 0 && (dayss === weekday || selectDay === 0)) {
+                music.play();
+                let alarmSet = false;
+            }
+            else if (a === hour && b === min && sec === 0 && selectDay === 1) {
+                music.play();
+                let alarmSet = false;
+            } 
+
+        }
+        function stopMusic() {
+            music.pause();
+            music.currentTime = 0;
+            Swal.fire({
+                icon: 'success',
+                title: 'Alarm Stopped',
+                customClass: {
+                    icon: 'custom-success-icon'
+                }
+            });
+        }
+        function cancelAlarm() {
+            document.getElementById("hr").value = "";
+            document.getElementById("min").value = "";
+            Swal.fire({
+                icon: 'success',
+                html: '<span style="font-family: Arial, sans-serif; font-size: 30px;"><b>Alarm Cancelled</b></span>',
+                customClass: {
+                    icon: 'custom-success-icon'
+
+                }
+            });
+            alarmSet = false;
+        }
+        setInterval(alarm, 1000);
+    </script>
+</body>
+
+</html>
